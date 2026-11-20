@@ -1,17 +1,17 @@
 {
- "checksum": "babf0b7e8b74fd3c8a3272b02795a64a992c2c6777138b988a3b64659ece5290",
+ "checksum": "e2bb88810903fae1d15a956843ec3ba053dc414d38313745cfaa84bbf42fa120",
  "generated_by": "scripts/device_accept.py (do not edit by hand)",
- "git_head_at_run": "e75ce04",
+ "git_head_at_run": "d6dfbd4",
  "results": {
   "P0-SECRETS": {
-   "at": "2026-11-20T15:10:47",
+   "at": "2026-11-20T15:37:49",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 17
    },
-   "fingerprint": "ae27c91520cd117cc1022773ee60075c2a998b405a37f451f968e659b66f2fcd",
+   "fingerprint": "f6c61d6c66541cd5af873264cea0e274ac9c878df29bfd8d5ad03d2db39f7a1f",
    "label": "REAL",
    "phase": 1,
    "reason": "17 passed",
@@ -34,18 +34,18 @@
    "title": "DECISIONS.md has architecture, threat model, guardrail spec, PCB spec and recorded advisor/reviewer advice"
   },
   "P1-HARNESS": {
-   "at": "2026-11-20T15:09:35",
+   "at": "2026-11-20T15:36:28",
    "counts": {
     "errors": 0,
-    "failures": 0,
+    "failures": 3,
     "skipped": 0,
-    "tests": 42
+    "tests": 45
    },
-   "fingerprint": "29c51a17d55514807efbe5ad3d59a6d1bf31d8b85807a1f03fa26e8662a0485c",
+   "fingerprint": "941fad9710eb3f44d2495a36ac861ad3a6d0fd125491a9743cd38eb817cd4cd4",
    "label": "REAL",
    "phase": 1,
-   "reason": "42 passed",
-   "status": "PASS",
+   "reason": "3 failed, 0 errors",
+   "status": "FAIL",
    "title": "The acceptance checker treats skip/missing as FAIL and detects stale PASS; continuity files exist"
   },
   "P1-UNIT": {
@@ -450,14 +450,14 @@
    "title": "Paper regenerates from raw results (LaTeX source, authors, arXiv variant with methods statement, manual-README baseline, error bars, outside judge, limitations)"
   },
   "P6-REPO": {
-   "at": "2026-11-20T15:10:39",
+   "at": "2026-11-20T15:37:40",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 8
    },
-   "fingerprint": "8b36596524dd43c1c0e7f45c5be27e7a71e2ef46087fda14861495134dbd31ba",
+   "fingerprint": "f7b2e5a74eb3a52560b948f21c5a5366a6f8a5a36e142241533bf10b1a847439",
    "label": "REAL",
    "phase": 6,
    "reason": "8 passed, 1 saboteurs killed",

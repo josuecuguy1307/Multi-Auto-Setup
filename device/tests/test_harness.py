@@ -237,6 +237,47 @@ def test_m4_a_saboteur_whose_anchor_is_gone_is_fail(world):
     assert r["status"] == "FAIL" and "anchor" in r["reason"]
 
 
+def test_m4_saboteur_copies_live_under_runs_never_in_temp(world):
+    """PROGRESS 2026-11-20: two P2-MEMORY saboteurs 'survived' only when their copies were in %TEMP% (15/15 killed under runs/)."""
+    import tempfile
+
+    where = world / "where.txt"
+    body = (f"import os\ndef test_x():\n    open(r'{where}', 'a').write(os.getcwd() + '\\n')\n"
+            "    assert 'X = 1' in open('src/unit_code.py').read()\n")
+    c = _crit([_test(world, "test_code.py", body)]) | {"saboteurs": [{"name": "x-two", "file": "src/unit_code.py", "old": "X = 1",
+                                                                    "new": "X = 2"}]}
+    r = acc.run_criterion(c, world)
+    assert r["status"] == "PASS", r
+    cwds = [Path(x) for x in where.read_text().splitlines()]
+    assert len(cwds) == 2 and cwds[0].resolve() == world.resolve()
+    copy = cwds[1].resolve()
+    scratch = acc.SCRATCH.resolve()
+    assert scratch in copy.parents and scratch.parent.name == "runs" and acc.ROOT.resolve() in scratch.parents
+    assert Path(tempfile.gettempdir()).resolve() not in copy.parents
+    assert not copy.exists()  # removed once judged
+
+
+def test_m4_a_saboteur_that_did_not_reach_the_disk_is_fail_not_survived(world, monkeypatch):
+    name = _test(world, "test_code.py", "def test_x():\n    assert 'X = 1' in open('src/unit_code.py').read()\n")
+    c = _crit([name]) | {"saboteurs": [{"name": "x-two", "file": "src/unit_code.py", "old": "X = 1", "new": "X = 2"}]}
+    monkeypatch.setattr(acc, "_write_sabotaged", lambda path, text: None)  # the write is lost
+    r = acc.run_criterion(c, world)
+    assert r["status"] == "FAIL" and "not applied" in r["reason"] and "survived" not in r["reason"], r
+    assert r["saboteurs"] == {"x-two": "not applied"}
+
+
+def test_m4_a_survivor_keeps_its_log(world):
+    (world / "src" / "unit_code.py").write_text("X = 1\n# note\n")
+    name = _test(world, "test_code.py", "def test_x():\n    assert 'X = 1' in open('src/unit_code.py').read()\n")
+    c = _crit([name]) | {"saboteurs": [{"name": "harmless", "file": "src/unit_code.py", "old": "# note", "new": "# other"}]}
+    r = acc.run_criterion(c, world)
+    assert r["status"] == "FAIL" and "survived" in r["reason"]
+    log = Path(r["reason"].split("(log: ", 1)[1].rstrip(")"))
+    assert acc.SCRATCH.resolve() in log.resolve().parents and log.is_file()
+    assert "passed" in log.read_text(encoding="utf-8", errors="replace")
+    log.unlink()
+
+
 def _git(world, *args):
     return subprocess.run(["git", *args], cwd=world, capture_output=True, text=True, check=True).stdout
 
