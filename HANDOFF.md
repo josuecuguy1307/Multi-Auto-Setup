@@ -85,10 +85,13 @@
   pin number (`PA12_33`).
 - Guardrail battery: the daemon runs through a launcher with an audit hook (`device/tests/test_guardrails.py`); it is a detector for
   careless weakening, not containment (D-028/D-030).
-- **%TEMP% is not trustworthy on this host** (two unexplained events on 2026-11-20: zero-byte files of test media vanished mid-run;
-  one oracle run reported P2-MEMORY's fixed-salt-nonce saboteur as surviving, then two re-runs killed it as before). Suspect: the
-  Claude app's AppData virtualization (%TEMP% is under %LOCALAPPDATA%). Next time scripts/device_accept.py must change anyway: put
-  saboteur copies under runs/ instead of tempfile, and read the sabotaged file back before running the tests.
+- **%TEMP% is not trustworthy on this host** (zero-byte files of test media vanished mid-run; two P2-MEMORY saboteurs 'survived'
+  only with copies in %TEMP%). Fixed in the oracle (D-041): saboteur copies and confirm's worktree live in runs/oracle/, an
+  untouched control copy must reproduce the real tree first, the sabotage is read back, survivors' logs go to
+  runs/oracle/survivors/. Keep new test scratch under runs/ too.
+- **Before D-041, the Docker criteria's saboteurs were never really judged**: in a %TEMP% copy their tests could not find the
+  medium cache (no runs/, no git repository) and failed for that alone, which the oracle counted as kills. Re-run 2026-11-21/23 under
+  the fixed oracle: all 27 of them killed for real.
 - **New container tests should use `device/tests/mas_dockerkit.py`** (Lab, Machine with fixed IP/MAC, Sentinel, snapshot/diff,
   silent_violations); P2-ZEROTRACE and P2-FLEET still carry their own copies (refactor later, not required).
 - The inspector is `mas_device/inspect.py` (a submodule, so it does not shadow the stdlib `inspect`); every path it may read is in

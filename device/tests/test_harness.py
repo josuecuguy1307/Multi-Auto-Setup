@@ -228,6 +228,7 @@ def test_m4_a_saboteur_that_survives_is_fail(world):
     c = _crit([name]) | {"saboteurs": [{"name": "harmless", "file": "src/unit_code.py", "old": "# note", "new": "# other"}]}
     r = acc.run_criterion(c, world)
     assert r["status"] == "FAIL" and "survived" in r["reason"]
+    Path(r["reason"].split("(log: ", 1)[1].rstrip(")")).unlink()
 
 
 def test_m4_a_saboteur_whose_anchor_is_gone_is_fail(world):
@@ -249,12 +250,36 @@ def test_m4_saboteur_copies_live_under_runs_never_in_temp(world):
     r = acc.run_criterion(c, world)
     assert r["status"] == "PASS", r
     cwds = [Path(x) for x in where.read_text().splitlines()]
-    assert len(cwds) == 2 and cwds[0].resolve() == world.resolve()
-    copy = cwds[1].resolve()
+    assert len(cwds) == 3 and cwds[0].resolve() == world.resolve()  # the real tree, the untouched control copy, the sabotaged copy
     scratch = acc.SCRATCH.resolve()
-    assert scratch in copy.parents and scratch.parent.name == "runs" and acc.ROOT.resolve() in scratch.parents
-    assert Path(tempfile.gettempdir()).resolve() not in copy.parents
-    assert not copy.exists()  # removed once judged
+    assert scratch.parent.name == "runs" and acc.ROOT.resolve() in scratch.parents
+    for copy in (c.resolve() for c in cwds[1:]):
+        assert scratch in copy.parents and Path(tempfile.gettempdir()).resolve() not in copy.parents
+        assert not copy.exists()  # removed once judged
+
+
+def test_m4_a_copy_that_cannot_reproduce_the_real_tree_never_counts_as_a_kill(world):
+    """Positive control: saboteurs are judged only if an untouched copy passes the same tests. Before this, tests that needed
+    something outside the tree (the medium cache under runs/, found through git) failed in every copy for that reason alone, and the
+    oracle counted those failures as kills (PROGRESS 2026-11-20)."""
+    marker = world / "only-here.txt"
+    marker.write_text("x")
+    body = (f"import os\ndef test_x():\n    assert os.getcwd() == r'{world}' or os.path.exists('only-here.txt')\n"
+            "    assert 'X = 1' in open('src/unit_code.py').read()\n")
+    c = _crit([_test(world, "test_code.py", body)]) | {"saboteurs": [{"name": "x-two", "file": "src/unit_code.py", "old": "X = 1",
+                                                                    "new": "X = 2"}]}
+    acc_skip = set(acc.SKIP_PARTS)
+    try:
+        acc.SKIP_PARTS.add("only-here.txt")  # the copy lacks what the test needs, as runs/medium-cache was missing from copies
+        r = acc.run_criterion(c, world)
+    finally:
+        acc.SKIP_PARTS.clear()
+        acc.SKIP_PARTS.update(acc_skip)
+    assert r["status"] == "FAIL" and "does not reproduce" in r["reason"], r
+    assert "killed" not in json.dumps(r.get("saboteurs", {}))
+    log = Path(r["reason"].split("log: ", 1)[1].rstrip(")"))
+    assert log.is_file()
+    log.unlink()
 
 
 def test_m4_a_saboteur_that_did_not_reach_the_disk_is_fail_not_survived(world, monkeypatch):

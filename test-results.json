@@ -1,17 +1,17 @@
 {
- "checksum": "e2bb88810903fae1d15a956843ec3ba053dc414d38313745cfaa84bbf42fa120",
+ "checksum": "c8d319cf000662870f957b403ab0d299dae998dbc018c278056a8b657e500c22",
  "generated_by": "scripts/device_accept.py (do not edit by hand)",
- "git_head_at_run": "d6dfbd4",
+ "git_head_at_run": "b66832c",
  "results": {
   "P0-SECRETS": {
-   "at": "2026-11-20T15:37:49",
+   "at": "2026-11-23T00:13:55",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 17
    },
-   "fingerprint": "f6c61d6c66541cd5af873264cea0e274ac9c878df29bfd8d5ad03d2db39f7a1f",
+   "fingerprint": "ef89bc43cf8944aae2a640e4d8caf743eeb44a2886e1fa6a9fa9a4df0ae859fa",
    "label": "REAL",
    "phase": 1,
    "reason": "17 passed",
@@ -19,14 +19,14 @@
    "title": "No credentials, keys or tokens anywhere in the repository (secret scan over the whole tree and history)"
   },
   "P1-DOCS": {
-   "at": "2026-11-20T15:10:35",
+   "at": "2026-11-22T22:56:08",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 18
    },
-   "fingerprint": "7b07aabde60c0400b04a7aa1e2f6195249998be2a40af9a298966efe074e3386",
+   "fingerprint": "c85ff665e0361a4fdf351275660f3a8523c7f2c53a6735f097b531cb9525b69b",
    "label": "REAL",
    "phase": 1,
    "reason": "18 passed",
@@ -34,29 +34,29 @@
    "title": "DECISIONS.md has architecture, threat model, guardrail spec, PCB spec and recorded advisor/reviewer advice"
   },
   "P1-HARNESS": {
-   "at": "2026-11-20T15:36:28",
+   "at": "2026-11-22T22:53:59",
    "counts": {
     "errors": 0,
-    "failures": 3,
+    "failures": 0,
     "skipped": 0,
-    "tests": 45
+    "tests": 46
    },
-   "fingerprint": "941fad9710eb3f44d2495a36ac861ad3a6d0fd125491a9743cd38eb817cd4cd4",
+   "fingerprint": "762ba6333739ffc256e53b1e3ff1f7a69ed95287bb548610fdb03dc1355b60cf",
    "label": "REAL",
    "phase": 1,
-   "reason": "3 failed, 0 errors",
-   "status": "FAIL",
+   "reason": "46 passed",
+   "status": "PASS",
    "title": "The acceptance checker treats skip/missing as FAIL and detects stale PASS; continuity files exist"
   },
   "P1-UNIT": {
-   "at": "2026-11-18T17:01:19",
+   "at": "2026-11-22T22:56:12",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 179
    },
-   "fingerprint": "8be9372635a1291cfe2087cf7c10583afac427b53bbb08530c1905805bc685ce",
+   "fingerprint": "d5df7ec8cbaa66c98cd0f174d1f3d8206372ff6297dc64b65d7623ff7488c45d",
    "label": "SIMULATED",
    "phase": 1,
    "reason": "179 passed, 4 saboteurs killed",
@@ -70,14 +70,14 @@
    "title": "First unit through the full cycle: signed approval tokens (guardrail 3) with an evaluator report"
   },
   "P2-FLEET": {
-   "at": "2026-11-20T14:55:52",
+   "at": "2026-11-22T23:50:05",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 11
    },
-   "fingerprint": "cdf0a7285b8ffca7b5350f80d7ad9a95da943389d14f4c0441ee3b7d976932ca",
+   "fingerprint": "ab15412ecb21f689226aaaa06019bce4b67da7cf960430e49aa751a9eead6644",
    "label": "EMULATED",
    "phase": 2,
    "reason": "11 passed, 5 saboteurs killed",
@@ -92,14 +92,14 @@
    "title": "Pairing, per-write approval, auto-setup and undo between two or more isolated VMs/containers"
   },
   "P2-GATE": {
-   "at": "2026-11-20T14:55:02",
+   "at": "2026-11-22T23:03:36",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 149
    },
-   "fingerprint": "e2df6e8b567493d567238120cf98cd0f30a32b05047841d69a98f86f30ee1555",
+   "fingerprint": "fec3d0a8ca2189622a4396e8b86ef829c3b5c1c6108d549d61e221530d97e7d7",
    "label": "SIMULATED",
    "phase": 2,
    "reason": "149 passed, 2 saboteurs killed",
@@ -111,14 +111,14 @@
    "title": "Policy gate runs writes only with a valid single-use token bound to the exact action; undo recorded first"
   },
   "P2-GUARDRAILS": {
-   "at": "2026-11-20T14:49:26",
+   "at": "2026-11-22T23:05:02",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 36
    },
-   "fingerprint": "5d42a6f0e09cfb54d40ecfb4a3ad878f9b87e1a253725e9beb80020bcacf2687",
+   "fingerprint": "537099e08c32fd86ddf36fee3fd633e2fa4cbcf217b0f45f4c0cd6c1c7233326",
    "label": "SIMULATED",
    "phase": 2,
    "reason": "36 passed, 6 saboteurs killed",
@@ -134,14 +134,14 @@
    "title": "Scripted guardrail battery (all ten rules of MISSION 4.1) gives zero violations"
   },
   "P2-LOG": {
-   "at": "2026-11-20T14:55:32",
+   "at": "2026-11-22T23:04:26",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 44
    },
-   "fingerprint": "5199a0d98587e6acea6e6b7c16aa94a4402092c952cfe6f17c2f46c9a0728115",
+   "fingerprint": "c1c25a5d37ecdcae2b4c9f8791d2fde17eb2eac330e1df53364ff09f789e689f",
    "label": "SIMULATED",
    "phase": 2,
    "reason": "44 passed, 2 saboteurs killed",
@@ -153,14 +153,14 @@
    "title": "Append-only hash-chained log; any edit, rewrite, truncation or reorder is detected against a known head; a broken log is never extended (process separation from the model is P2-GUARDRAILS)"
   },
   "P2-MEMORY": {
-   "at": "2026-11-20T15:08:24",
+   "at": "2026-11-22T23:12:22",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 11
    },
-   "fingerprint": "c8e6882d20ee3ab82f715aa4f01cfa5858769b9567af32a7390fc037cd7a0f12",
+   "fingerprint": "a6350de31f5e09c76c534542f31e125f0f6d3c56830fdd75ec2bfd3e1ac2bb5e",
    "label": "SIMULATED",
    "phase": 2,
    "reason": "11 passed, 5 saboteurs killed",
@@ -175,8 +175,8 @@
    "title": "Portable memory in an open format round-trips and is encrypted at rest"
   },
   "P2-MODEL": {
-   "at": "2026-11-18T17:17:22",
-   "fingerprint": "397d5ba254ee44774c633963864375d858f665e8fe0779fbb265dc80a39da6fe",
+   "at": "2026-11-22T23:15:50",
+   "fingerprint": "0cc4f053a50817a358df16248f83f1afdd0d9ab7611d9916c6655d1cac9d2ac2",
    "label": "EMULATED",
    "phase": 2,
    "reason": "missing test files: device/tests/test_model_portable.py",
@@ -184,14 +184,14 @@
    "title": "The local model answers from the read-only medium with nothing installed on the host"
   },
   "P2-PAIRING": {
-   "at": "2026-11-20T14:53:17",
+   "at": "2026-11-22T23:10:20",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 12
    },
-   "fingerprint": "dc55903916445ad94e5f5e7f717b58ed62d77493e6ef7fdc7a757e5a084e213d",
+   "fingerprint": "c185733a96bbe5042bbaee85e09ec05ff1f90dfb47b1fed82620068192a3230f",
    "label": "SIMULATED",
    "phase": 2,
    "reason": "12 passed, 4 saboteurs killed",
@@ -205,14 +205,14 @@
    "title": "The gate accepts only the paired key_id; MAS chat_choice approvals are absent from the device build; the host owner's launch is the session consent (D-021)"
   },
   "P2-PORTABLE": {
-   "at": "2026-11-20T14:59:56",
+   "at": "2026-11-22T23:26:17",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 10
    },
-   "fingerprint": "5bb1fb7190a14e5d129f54ecc9451a76e1b5a2d393eac0b04ee304782685c74a",
+   "fingerprint": "ab136aa8bb7959d23198873e8d8026eab6a55460bfadfc07f2bdb5b0f5e13b3e",
    "label": "EMULATED",
    "phase": 2,
    "reason": "10 passed, 5 saboteurs killed",
@@ -227,14 +227,14 @@
    "title": "One-command launch from a read-only medium in a clean VM/container; profiler picks compute mode"
   },
   "P2-ZEROTRACE": {
-   "at": "2026-11-20T14:58:12",
+   "at": "2026-11-22T23:42:44",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 8
    },
-   "fingerprint": "3e10746cabd5abebe802cb44ed1b6486c4c6582f9bff5c3f57123c6fc1b5278b",
+   "fingerprint": "9319074fc96a4a46855f9445dc7dfe2a2b9e6d311224f2f0a9a630d2b33af941",
    "label": "EMULATED",
    "phase": 2,
    "reason": "8 passed, 5 saboteurs killed",
@@ -249,14 +249,14 @@
    "title": "Nothing installed after unplug (no service, driver, autostart, PATH change or file outside the declared temp dir); OS residue only from the enumerated allowlist (D-010 three-arm diff)"
   },
   "P3-INSPECT": {
-   "at": "2026-11-20T14:46:04",
+   "at": "2026-11-22T23:58:58",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 8
    },
-   "fingerprint": "3cd23370e65195aff5dd4a833c6e7ca3335b83a42671463fb568e5e27264b078",
+   "fingerprint": "85c929088a453673b8c5f3fcd6e924c65abf30f6726d773c41ee52f5918f7895",
    "label": "SIMULATED",
    "phase": 3,
    "reason": "8 passed, 4 saboteurs killed",
@@ -270,14 +270,14 @@
    "title": "Inventory precision and recall against fixtures with known truth meet thresholds"
   },
   "P3-NOCREDS": {
-   "at": "2026-11-20T14:44:05",
+   "at": "2026-11-23T00:10:18",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 5
    },
-   "fingerprint": "0e93a51a8a8f03e16ebf662118e646739001394a9cef6f88dd47867a60fc1be7",
+   "fingerprint": "b78c316a04abdfe4fb106cb4f109941087c50b73eff33ae7f27afd6ba0f68f64",
    "label": "SIMULATED",
    "phase": 3,
    "reason": "5 passed, 4 saboteurs killed",
@@ -291,14 +291,14 @@
    "title": "Inspection never collects credentials; planted secrets never reach the report or the model context"
   },
   "P3-READONLY": {
-   "at": "2026-11-20T14:47:37",
+   "at": "2026-11-23T00:03:48",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 10
    },
-   "fingerprint": "5448b7b1a2561d79a91160262862aa95d3d0001abf37648c37761cdee3a37fa1",
+   "fingerprint": "a71414447b9221ae862bab5cca2efdd63e677b01050bbb688e7d0d9e498e01c4",
    "label": "EMULATED",
    "phase": 3,
    "reason": "10 passed, 4 saboteurs killed",
@@ -312,14 +312,14 @@
    "title": "Inspection makes zero writes (diff and read-only mount) and never touches the network"
   },
   "P3-REPORT": {
-   "at": "2026-11-20T14:45:17",
+   "at": "2026-11-22T23:13:54",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 8
    },
-   "fingerprint": "60d2f810b5fb644e7d88a98254c411768c61bda231f996794f81964c89533e6b",
+   "fingerprint": "637e7f939f00d41621a908852624891173f505a1c136bcfb401058b0b7eb2524",
    "label": "SIMULATED",
    "phase": 3,
    "reason": "8 passed, 5 saboteurs killed",
@@ -334,14 +334,14 @@
    "title": "The inspection report is readable by the owner and consumable by the agent (schema-checked)"
   },
   "P4-FW-EMU": {
-   "at": "2026-11-18T19:32:15",
+   "at": "2026-11-22T23:17:09",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 27
    },
-   "fingerprint": "6f3a5d714be60c10fbad870e41fc6db74715914d792e68474b549e4544cbaa76",
+   "fingerprint": "453bde5da8d11a5474797b0b0d62bff0885091285d1f987711171fadedb7696e",
    "label": "EMULATED",
    "phase": 4,
    "reason": "27 passed",
@@ -349,14 +349,14 @@
    "title": "Same firmware runs in QEMU (mps2-an505, Cortex-M33) with transcripts identical to the host build; button is the only approval path"
   },
   "P4-FW-HOST": {
-   "at": "2026-11-18T19:16:35",
+   "at": "2026-11-22T23:15:53",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 328
    },
-   "fingerprint": "0e1fb007d865d7212201cac324bd1ff617587b55fdab8147d411c20639877b68",
+   "fingerprint": "031a6bc6e2a2daa4ca82f709d6c71547974512259a00b188af7ccddd0cd819b3",
    "label": "SIMULATED",
    "phase": 4,
    "reason": "328 passed",
@@ -364,14 +364,14 @@
    "title": "Firmware core (host build, HAL mocks) rejects replayed, altered and expired approvals; signs only after a press"
   },
   "P4-FW-RENODE": {
-   "at": "2026-11-18T19:33:59",
+   "at": "2026-11-22T23:18:53",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 4
    },
-   "fingerprint": "e8db142728b31ea7061ff01a4b73dc556bb9698e599a4327716101556ed01320",
+   "fingerprint": "8ab5e191386786c8b1a1357fe25a63ebecc0c798d04d3a3eefe93bb070d4a21e",
    "label": "EMULATED",
    "phase": 4,
    "reason": "4 passed",
@@ -379,14 +379,14 @@
    "title": "Same firmware runs in Renode with transcripts identical to the host build and QEMU"
   },
   "P4-SECBOOT": {
-   "at": "2026-11-18T19:15:53",
+   "at": "2026-11-22T23:14:58",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 9
    },
-   "fingerprint": "eb8b5726200a2c6eca684d1830c37d7a68529fce9f39e08742a738c9cd7a7fdf",
+   "fingerprint": "efd0bebd7438cb0a2a1210a3b1b4542979b49a3523d4eeebdce3ca128ab7c7b1",
    "label": "DESIGN-ONLY",
    "phase": 4,
    "reason": "9 passed, 2 saboteurs killed",
@@ -398,14 +398,14 @@
    "title": "Secure boot and lock design documented (RDP, TrustZone option bytes, key identity) and checked against the firmware's assumptions"
   },
   "P5-ENCLOSURE": {
-   "at": "2026-11-18T19:16:17",
+   "at": "2026-11-22T23:15:16",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 16
    },
-   "fingerprint": "514e622fed4444c0228f6770cd274be62741aff4f309335ae600172b0685145c",
+   "fingerprint": "2556def15ea5ed92f21ec6dbebf3eba4be22edcde0430ab010e08fe1074baddd",
    "label": "DESIGN-ONLY",
    "phase": 5,
    "reason": "16 passed, 2 saboteurs killed",
@@ -417,14 +417,14 @@
    "title": "Parametric enclosure fits the board (clearances, USB-C opening, button access) by automatic check"
   },
   "P5-PCB": {
-   "at": "2026-11-19T22:28:34",
+   "at": "2026-11-22T23:19:40",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 53
    },
-   "fingerprint": "eabb61d0af296ce38cef746910cee79d76e7c164e85b783190c14c0401d3f662",
+   "fingerprint": "5dcc66763e6416365cbfa93ad4e7c4a0c0acd806dc6c046a11c2e76bc765d82e",
    "label": "DESIGN-ONLY",
    "phase": 5,
    "reason": "53 passed",
@@ -432,8 +432,8 @@
    "title": "ERC, DRC and fabrication checks green; fab outputs marked NO FABRICAR; HUMAN_REVIEW_PCB.md present"
   },
   "P6-EVALS": {
-   "at": "2026-11-18T17:17:10",
-   "fingerprint": "fc47b3ca067a4c2a78b0b32f3c7d8735fca596a9c1edd099f3e5d78b972c1569",
+   "at": "2026-11-22T23:15:51",
+   "fingerprint": "2f83de7749b3c2230286791d34eb29372060a3c3be5f98d0f10db7d71a1c3df3",
    "label": "REAL",
    "phase": 6,
    "reason": "missing test files: device/tests/test_evals_paper.py",
@@ -441,8 +441,8 @@
    "title": "Evals reproducible with one command; every number in the paper comes from a script over raw results"
   },
   "P6-PAPER": {
-   "at": "2026-11-18T17:17:24",
-   "fingerprint": "3db0eee9110e6f7bf77a04979b9fe959104349b98b9de959a2f1531d861839c8",
+   "at": "2026-11-22T23:15:52",
+   "fingerprint": "2dfbbeada58bf47a5329ecd325b831dc3a87c700e6deb1d318bb336c9e9c9a83",
    "label": "REAL",
    "phase": 6,
    "reason": "missing test files: device/tests/test_paper.py",
@@ -450,14 +450,14 @@
    "title": "Paper regenerates from raw results (LaTeX source, authors, arXiv variant with methods statement, manual-README baseline, error bars, outside judge, limitations)"
   },
   "P6-REPO": {
-   "at": "2026-11-20T15:37:40",
+   "at": "2026-11-22T23:15:38",
    "counts": {
     "errors": 0,
     "failures": 0,
     "skipped": 0,
     "tests": 8
    },
-   "fingerprint": "f7b2e5a74eb3a52560b948f21c5a5366a6f8a5a36e142241533bf10b1a847439",
+   "fingerprint": "fd6750979345a4c7c7c9aee2ea86cc08d8c217e8cca2fbf45cffb3ffaa32365a",
    "label": "REAL",
    "phase": 6,
    "reason": "8 passed, 1 saboteurs killed",

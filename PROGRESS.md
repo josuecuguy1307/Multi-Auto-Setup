@@ -236,3 +236,11 @@ Each entry: what was done, what failed, what is next. Failed attempts stay here.
   expected test. Both survivals happened with the oracle's copies in %TEMP%; the mechanism is still unproven. Proposed to
   Josué: move saboteur copies under runs/, read the sabotaged file back, keep the log of any survivor (re-runs every criterion).
   My first replay was itself wrong (a relative repo path doubled --rootdir: pytest usage error 4).
+- 2026-11-21/23 Oracle fixed (D-041, P1-HARNESS 46 tests): saboteur copies and confirm's worktree under runs/oracle/, a positive
+  control (an untouched copy must pass every test the real tree passes), byte read-back of the sabotage ('not applied' is FAIL),
+  survivor logs kept. While fixing it: the Docker criteria's saboteurs had been counted as killed only because their tests could
+  not find the medium cache from a %TEMP% copy. The first full re-run was cut when the session ended; Docker was down after a
+  restart (Josué started it from the Start menu). Re-run in two batches, one criterion at a time with progress in
+  runs/logs/rerun-progress.log: 23/26 PASS again, every saboteur of every criterion killed for real (27 in the Docker criteria);
+  P2-MODEL, P6-EVALS, P6-PAPER FAIL (not built). The control test was seen red before its fix but committed with it (changing
+  the oracle stales every criterion, so it could not be committed alone).

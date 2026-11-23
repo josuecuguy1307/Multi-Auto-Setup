@@ -40,6 +40,18 @@ ACCEPTANCE = ROOT / "ACCEPTANCE.md"
 ORACLE_INI = Path(__file__).resolve().parents[1] / "device" / "acceptance" / "pytest.ini"
 BEGIN, END = "<!-- BEGIN GENERATED: device_accept.py -->", "<!-- END GENERATED: device_accept.py -->"
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".venv", "runs", ".git"}
+# Saboteur copies and confirm's worktree live here, never in %TEMP%: on the Windows dev host two P2-MEMORY saboteurs "survived" only
+# when their copies were in %TEMP%, while the same step under runs/ killed all five 15 times out of 15 (PROGRESS 2026-11-20).
+SCRATCH = ROOT / "runs" / "oracle"
+
+
+def _scratch(prefix: str) -> Path:
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=prefix, dir=SCRATCH))
+
+
+def _write_sabotaged(path: Path, text: str) -> None:
+    path.write_text(text, encoding="utf-8", newline="")
 DEFAULT_TIMEOUT_S = 3600
 
 
@@ -159,28 +171,65 @@ def _copy_tree(root: Path, dst: Path) -> None:
     shutil.copytree(root, dst, ignore=shutil.ignore_patterns(*SKIP_PARTS, "node_modules"), symlinks=True)
 
 
+def _control(c: dict, root: Path, passed: set[str], python: str) -> str:
+    """Positive control for the saboteurs: an untouched copy must pass every test the real tree passes. Otherwise a test that fails in
+    any copy for an outside reason (a cache, a git lookup, a path) would be counted as killing every saboteur (PROGRESS 2026-11-20)."""
+    tmp = _scratch("ctl-")
+    try:
+        copy = tmp / "tree"
+        _copy_tree(root, copy)
+        xml = tmp / "ctl.xml"
+        _pytest(c, copy, xml, tmp / "ctl.log", python)
+        copied = _junit(xml)[1] if xml.exists() else set()
+        missing = passed - copied
+        if missing:
+            keep = SCRATCH / "survivors" / f"{c['id']}-control-{time.strftime('%Y%m%d-%H%M%S')}.log"
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            if (tmp / "ctl.log").exists():
+                shutil.copyfile(tmp / "ctl.log", keep)
+            return (f"saboteurs not judged: the copy does not reproduce the real tree's results ({len(missing)} tests pass only in "
+                    f"place, e.g. {sorted(missing)[0]}; log: {keep})")
+        return ""
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def _saboteurs(c: dict, root: Path, passed: set[str], python: str) -> tuple[dict, str]:
     out = {}
+    if c.get("saboteurs"):
+        bad = _control(c, root, passed, python)
+        if bad:
+            return {s["name"]: "not judged" for s in c["saboteurs"]}, bad
     for s in c.get("saboteurs", []):
         name = s["name"]
         target = root / s["file"]
         text = target.read_text(encoding="utf-8") if target.exists() else ""
         if text.count(s["old"]) != 1:
             return out | {name: "anchor missing"}, f"saboteur {name}: anchor not found exactly once in {s['file']}"
-        with tempfile.TemporaryDirectory(prefix="sab-") as tmp:
-            copy = Path(tmp) / "tree"
+        tmp = _scratch("sab-")
+        try:
+            copy = tmp / "tree"
             _copy_tree(root, copy)
-            (copy / s["file"]).write_text(text.replace(s["old"], s["new"]), encoding="utf-8", newline="")
-            xml = Path(tmp) / "sab.xml"
-            code, why = _pytest(c, copy, xml, Path(tmp) / "sab.log", python)
+            sabotaged = text.replace(s["old"], s["new"])
+            _write_sabotaged(copy / s["file"], sabotaged)
+            if (copy / s["file"]).read_bytes() != sabotaged.encode("utf-8"):  # judged only what is really on disk
+                return out | {name: "not applied"}, f"saboteur {name}: not applied (the copy does not hold the sabotaged file)"
+            xml = tmp / "sab.xml"
+            code, why = _pytest(c, copy, xml, tmp / "sab.log", python)
             if xml.exists():
                 _, _, failed = _junit(xml)
                 caught = bool(passed & failed)
             else:
                 caught = code not in (0, None) or bool(why)  # a weakened build that no longer even collects is caught
-        out[name] = "killed" if caught else "survived"
-        if not caught:
-            return out, f"saboteur {name} survived: no test that passes on the real tree failed"
+            out[name] = "killed" if caught else "survived"
+            if not caught:
+                keep = SCRATCH / "survivors" / f"{c['id']}-{name}-{time.strftime('%Y%m%d-%H%M%S')}.log"
+                keep.parent.mkdir(parents=True, exist_ok=True)
+                if (tmp / "sab.log").exists():
+                    shutil.copyfile(tmp / "sab.log", keep)
+                return out, f"saboteur {name} survived: no test that passes on the real tree failed (log: {keep})"
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
     return out, ""
 
 
@@ -287,7 +336,7 @@ def confirm(root: Path = ROOT, python: str = sys.executable) -> dict:
     if dirty:
         return {"ok": False, "reason": "dirty tree: commit or stash first", "results": {}, "head": None}
     head = _git(root, "rev-parse", "HEAD").stdout.strip()
-    tmp = Path(tempfile.mkdtemp(prefix="confirm-"))
+    tmp = _scratch("confirm-")
     wt = tmp / "wt"
     try:
         r = _git(root, "worktree", "add", "--detach", str(wt), head)

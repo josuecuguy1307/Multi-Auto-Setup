@@ -741,3 +741,17 @@ remove a decoupling cap → net check fails.
 - **Measured**: every planted secret is searched raw, base64, hex, UTF-16 and JSON-escaped in every file the inspection wrote
   (full report, owner's text, agent view, audit log): none. A stock Debian: zero values withheld (no false positive). Limit: the
   inspector's process does hold an allowed file's bytes in memory before redaction; nothing of a withheld value is stored or shown.
+
+## D-041 Oracle: saboteur copies under runs/, a positive control, read-back, survivor logs (2026-11-20; P1-HARNESS)
+- **Why**: twice a P2-MEMORY saboteur 'survived' with the copies in %TEMP% while the same step under runs/ killed all five 15/15.
+  Looking into it showed a worse fault: tests that need something outside the tree (the medium cache in runs/, found through
+  `git rev-parse` from the tree) failed in every %TEMP% copy for that reason alone (no runs/, no git repository), and the oracle
+  counted those failures as kills. So the saboteurs of P2-PORTABLE, P2-ZEROTRACE, P2-FLEET, P3-READONLY, P3-INSPECT and
+  P3-NOCREDS were never really judged until now.
+- **Change** (scripts/device_accept.py): (1) every saboteur copy and confirm's worktree live in runs/oracle/, inside the repo,
+  never in %TEMP%; (2) before any saboteur, an untouched control copy must pass every test the real tree passes, or the criterion
+  is FAIL 'saboteurs not judged: the copy does not reproduce the real tree's results'; (3) the sabotaged file is read back as
+  bytes, and a sabotage that is not on disk is FAIL 'not applied', never a kill or a survival; (4) a survivor's (or a failed
+  control's) pytest log is kept in runs/oracle/survivors/ and named in the reason. Tests first (red b66832c, plus the control's
+  test seen red before its fix; the oracle change stales every criterion, so that red could not be committed alone).
+- Every criterion is re-run under the new oracle; any saboteur that now survives is a real weak test and is fixed test-first.
